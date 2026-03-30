@@ -1,0 +1,6 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+bin/
+obj/
