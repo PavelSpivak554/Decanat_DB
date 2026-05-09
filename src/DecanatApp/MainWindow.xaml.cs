@@ -1,0 +1,114 @@
+﻿using System.ComponentModel;
+using System.Windows;
+
+namespace DecanatApp
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+            // Установка даты в строке состояния
+            dateLabel.Text = System.DateTime.Now.ToLongDateString();
+        }
+
+        // ==================== ФАЙЛ ====================
+        private void MiExit_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        // ==================== СПРАВОЧНИКИ ====================
+        private void MiStudents_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Студенты";
+            // Здесь будет открытие окна справочника студентов
+        }
+
+        private void MiEmployees_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Сотрудники";
+        }
+
+        private void MiPositions_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Должности";
+        }
+
+        private void MiSubjects_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Предметы";
+        }
+
+        private void MiSpecialties_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Специальности";
+        }
+
+        private void MiStudyPlans_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Учебные планы";
+        }
+
+        private void MiSessionStatuses_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Статусы сессии";
+        }
+
+        private void MiScholarshipTypes_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт справочник: Типы стипендий";
+        }
+
+        // ==================== ДОКУМЕНТЫ ====================
+        private void MiStatements_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт документ: Ведомости";
+        }
+
+        private void MiSessionResults_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт документ: Результаты сессии";
+        }
+
+        private void MiOrders_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт документ: Приказы";
+        }
+
+        private void MiScholarships_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт документ: Стипендии";
+        }
+
+        private void MiReports_Click(object sender, RoutedEventArgs e)
+        {
+            statusLabel.Text = "Открыт документ: Отчеты";
+        }
+
+        // ==================== СПРАВКА ====================
+        private void MiAbout_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("(C)ТУСУР, ФВС, Спивак Павел Андреевич, 574-1, 2026", "О программе");
+        }
+
+        // ==================== ЗАКРЫТИЕ ОКНА ====================
+        private void MainWindow_Closing(object sender, CancelEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show(
+                "Вы уверены, что хотите выйти из программы?",
+                "Подтверждение закрытия",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question,
+                MessageBoxResult.No);
+
+            if (result == MessageBoxResult.No)
+            {
+                e.Cancel = true;
+            }
+        }
+    }
+}
