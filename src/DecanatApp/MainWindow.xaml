@@ -57,6 +57,12 @@
             <MenuItem Header="_Справка">
                 <MenuItem Header="_О программе" Name="miAbout" Click="MiAbout_Click"/>
             </MenuItem>
+            
+            <MenuItem Header="_Справка2">
+                <MenuItem Header="_О программе" Name="miAbout2" Click="MiAbout_Click"/>
+                <Separator/>
+                <MenuItem Header="_Диагностика БД" Name="miDiagnostic" Click="MiDiagnostic_Click"/>
+            </MenuItem>
         </Menu>
 
         <!-- Панель инструментов -->

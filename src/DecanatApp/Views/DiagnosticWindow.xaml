@@ -1,0 +1,46 @@
+﻿<Window x:Class="DecanatApp.Views.DiagnosticWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Диагностика подключения" Height="500" Width="700"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Диагностика подключения к базе данных" 
+                   FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="1. Проверить SQL Server" Width="150" Margin="0,0,10,0" 
+                    Click="BtnCheckSqlServer_Click"/>
+            <Button Content="2. Проверить БД" Width="150" Margin="0,0,10,0" 
+                    Click="BtnCheckDatabase_Click"/>
+            <Button Content="3. Проверить таблицы" Width="150" Margin="0,0,10,0" 
+                    Click="BtnCheckTables_Click"/>
+            <Button Content="4. Показать данные" Width="150" Margin="0,0,10,0" 
+                    Click="BtnShowData_Click"/>
+            <Button Content="5. Полный тест" Width="120" 
+                    Click="BtnFullTest_Click"/>
+        </StackPanel>
+
+        <!-- Окно вывода результатов -->
+        <TextBox Grid.Row="2" x:Name="txtOutput" 
+                 IsReadOnly="True" 
+                 VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas"
+                 FontSize="12"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"/>
+
+        <!-- Кнопка очистки -->
+        <Button Grid.Row="3" Content="Очистить" Width="100" 
+                HorizontalAlignment="Right" Margin="0,10,0,0"
+                Click="BtnClear_Click"/>
+    </Grid>
+</Window>

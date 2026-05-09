@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel;
+using System.Data;
 using System.Windows;
+using DecanatApp.Views;
 
 namespace DecanatApp
 {
@@ -25,7 +27,10 @@ namespace DecanatApp
         private void MiStudents_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Студенты";
-            // Здесь будет открытие окна справочника студентов
+            StudentsWindow studentsWindow = new StudentsWindow();
+            studentsWindow.Owner = this;
+            studentsWindow.ShowDialog();
+
         }
 
         private void MiEmployees_Click(object sender, RoutedEventArgs e)
@@ -93,6 +98,12 @@ namespace DecanatApp
         private void MiAbout_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("(C)ТУСУР, ФВС, Спивак Павел Андреевич, 574-1, 2026", "О программе");
+        }
+        private void MiDiagnostic_Click(object sender, RoutedEventArgs e)
+        {
+            DiagnosticWindow diagWindow = new DiagnosticWindow();
+            diagWindow.Owner = this;
+            diagWindow.ShowDialog();
         }
 
         // ==================== ЗАКРЫТИЕ ОКНА ====================
