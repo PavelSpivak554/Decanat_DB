@@ -1,14 +1,13 @@
-﻿// Views/StudentDetailWindow.xaml.cs
-using System;
+﻿using System;
 using System.Data;
 using System.Windows;
-using DecanatApp.Services;
+using DecanatApp.Repositories; // Изменен namespace
 
 namespace DecanatApp.Views
 {
     public partial class StudentDetailWindow : Window
     {
-        private DatabaseService dbService;
+        private StudentRepository studentRepo; // Изменен тип с DatabaseService на StudentRepository
         private DataRow studentRow; // Данные для редактирования
         private bool isEditMode;
 
@@ -16,7 +15,7 @@ namespace DecanatApp.Views
         public StudentDetailWindow()
         {
             InitializeComponent();
-            dbService = new DatabaseService();
+            studentRepo = new StudentRepository(); // Изменено создание
             isEditMode = false;
             this.Title = "Добавление нового студента";
         }
@@ -63,7 +62,7 @@ namespace DecanatApp.Views
                 {
                     // Обновление
                     int id = Convert.ToInt32(txtID.Text);
-                    dbService.UpdateStudent(
+                    studentRepo.UpdateStudent(  // Изменен вызов метода
                         id,
                         txtLastName.Text,
                         txtFirstName.Text,
@@ -82,7 +81,7 @@ namespace DecanatApp.Views
                 else
                 {
                     // Добавление
-                    dbService.AddStudent(
+                    studentRepo.CreateNewStudent(  // Изменен вызов метода (было AddStudent, стало CreateNewStudent)
                         txtLastName.Text,
                         txtFirstName.Text,
                         txtMiddleName.Text,

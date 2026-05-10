@@ -1,20 +1,19 @@
-﻿// Views/StudentsWindow.xaml.cs
-using System;
+﻿using System;
 using System.Data;
 using System.Windows;
-using DecanatApp.Services;
+using DecanatApp.Repositories; // Изменен namespace
 
 namespace DecanatApp.Views
 {
     public partial class StudentsWindow : Window
     {
-        private DatabaseService dbService;
+        private StudentRepository studentRepo; // Изменен тип с DatabaseService на StudentRepository
         private DataTable studentsTable;
 
         public StudentsWindow()
         {
             InitializeComponent();
-            dbService = new DatabaseService();
+            studentRepo = new StudentRepository(); // Изменено создание
             LoadData();
         }
 
@@ -23,7 +22,7 @@ namespace DecanatApp.Views
         {
             try
             {
-                studentsTable = dbService.GetStudents();
+                studentsTable = studentRepo.ReadAllStudents(); // Изменен вызов метода (было GetStudents, стало ReadAllStudents)
                 dgStudents.ItemsSource = studentsTable.DefaultView;
             }
             catch (Exception ex)
@@ -100,7 +99,7 @@ namespace DecanatApp.Views
                 try
                 {
                     int id = Convert.ToInt32(selectedRow["ID"]);
-                    dbService.DeleteStudent(id);
+                    studentRepo.DeleteStudent(id); // Изменен вызов метода (метод остался с тем же именем)
                     LoadData(); // Обновляем список
                 }
                 catch (Exception ex)
