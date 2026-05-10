@@ -1,24 +1,35 @@
-﻿// Services/DatabaseService.cs
-using System;
+﻿using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using System.Configuration;
 
 namespace DecanatApp.Services
 {
+    /// <summary>
+    /// Сервис для работы с базой данных студентов.
+    /// Предоставляет методы для получения, добавления, обновления и удаления записей.
+    /// </summary>
     public class DatabaseService
     {
         private string connectionString;
 
+        /// <summary>
+        /// Инициализирует новый экземпляр <see cref="DatabaseService"/> и задаёт строку подключения к базе данных.
+        /// </summary>
         public DatabaseService()
         {
             connectionString = @"Data Source=.\SQLEXPRESS;" +
-                                          "Initial Catalog=Decanat_DB;" +
-                                          "Integrated Security=True;" +
-                                          "TrustServerCertificate=True;";
+                               "Initial Catalog=Decanat_DB;" +
+                               "Integrated Security=True;" +
+                               "TrustServerCertificate=True;";
         }
 
-        // Получение всех студентов (аналог Fill в DataSet)
+        /// <summary>
+        /// Получает всех студентов из таблицы <c>Студент</c>, отсортированных по фамилии и имени.
+        /// </summary>
+        /// <returns>
+        /// Объект <see cref="DataTable"/>, содержащий данные о студентах.
+        /// </returns>
         public DataTable GetStudents()
         {
             string query = "SELECT * FROM [Студент] ORDER BY Фамилия, Имя";
@@ -32,7 +43,20 @@ namespace DecanatApp.Services
             }
         }
 
-        // Добавление студента
+        /// <summary>
+        /// Добавляет нового студента в таблицу <c>Студент</c>.
+        /// </summary>
+        /// <param name="lastName">Фамилия студента.</param>
+        /// <param name="firstName">Имя студента.</param>
+        /// <param name="middleName">Отчество студента.</param>
+        /// <param name="address">Адрес проживания студента.</param>
+        /// <param name="registration">Адрес прописки студента.</param>
+        /// <param name="passport">Паспортные данные студента.</param>
+        /// <param name="recordBook">Номер зачётной книжки студента.</param>
+        /// <param name="group">Группа студента.</param>
+        /// <returns>
+        /// Идентификатор созданной записи.
+        /// </returns>
         public int AddStudent(string lastName, string firstName, string middleName,
                              string address, string registration, string passport,
                              string recordBook, string group)
@@ -62,7 +86,18 @@ namespace DecanatApp.Services
             }
         }
 
-        // Обновление студента
+        /// <summary>
+        /// Обновляет данные студента по идентификатору.
+        /// </summary>
+        /// <param name="id">Идентификатор студента.</param>
+        /// <param name="lastName">Новая фамилия студента.</param>
+        /// <param name="firstName">Новое имя студента.</param>
+        /// <param name="middleName">Новое отчество студента.</param>
+        /// <param name="address">Новый адрес проживания студента.</param>
+        /// <param name="registration">Новый адрес прописки студента.</param>
+        /// <param name="passport">Новые паспортные данные студента.</param>
+        /// <param name="recordBook">Новый номер зачётной книжки студента.</param>
+        /// <param name="group">Новая группа студента.</param>
         public void UpdateStudent(int id, string lastName, string firstName,
                                   string middleName, string address,
                                   string registration, string passport,
@@ -97,7 +132,10 @@ namespace DecanatApp.Services
             }
         }
 
-        // Удаление студента
+        /// <summary>
+        /// Удаляет студента по идентификатору.
+        /// </summary>
+        /// <param name="id">Идентификатор студента, которого нужно удалить.</param>
         public void DeleteStudent(int id)
         {
             string query = "DELETE FROM [Студент] WHERE ID = @ID";
