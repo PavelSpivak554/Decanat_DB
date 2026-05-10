@@ -52,6 +52,9 @@ namespace DecanatApp
         private void MiSubjects_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Предметы";
+            SubjectsWindow subjectsWindow = new SubjectsWindow();
+            subjectsWindow.Owner = this;
+            subjectsWindow.ShowDialog();
         }
 
         private void MiSpecialties_Click(object sender, RoutedEventArgs e)
@@ -65,6 +68,9 @@ namespace DecanatApp
         private void MiStudyPlans_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Учебные планы";
+            EducationalPlansWindow educationalPlansWindow = new EducationalPlansWindow();
+            educationalPlansWindow.Owner = this;
+            educationalPlansWindow.ShowDialog();
         }
 
         private void MiSessionStatuses_Click(object sender, RoutedEventArgs e)
@@ -75,12 +81,18 @@ namespace DecanatApp
         private void MiScholarshipTypes_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Типы стипендий";
+            ScholarshipTypesWindow scholarshipTypesWindow = new ScholarshipTypesWindow();
+            scholarshipTypesWindow.Owner = this;
+            scholarshipTypesWindow.ShowDialog();
         }
 
         // ==================== ДОКУМЕНТЫ ====================
         private void MiStatements_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт документ: Ведомости";
+            StatementsWindow statementsWindow = new StatementsWindow();
+            statementsWindow.Owner = this;
+            statementsWindow.ShowDialog();
         }
 
         private void MiSessionResults_Click(object sender, RoutedEventArgs e)
@@ -96,6 +108,9 @@ namespace DecanatApp
         private void MiScholarships_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт документ: Стипендии";
+            ScholarshipsWindow scholarshipsWindow = new ScholarshipsWindow();
+            scholarshipsWindow.Owner = this;
+            scholarshipsWindow.ShowDialog();
         }
 
         private void MiReports_Click(object sender, RoutedEventArgs e)

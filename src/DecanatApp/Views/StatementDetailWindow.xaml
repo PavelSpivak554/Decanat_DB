@@ -1,0 +1,64 @@
+﻿<Window x:Class="DecanatApp.Views.StatementDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Детали ведомости" Height="480" Width="550"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ID (скрытое поле) -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="ID:" Margin="5"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtID" 
+                 IsReadOnly="True" Margin="5"/>
+
+        <!-- Дата -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Дата:" Margin="5"/>
+        <DatePicker Grid.Row="1" Grid.Column="1" x:Name="dpDate" Margin="5"/>
+
+        <!-- Предмет (ComboBox) -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Предмет:" Margin="5"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" x:Name="cboSubject" 
+                  DisplayMemberPath="Название"
+                  SelectedValuePath="ID"
+                  Margin="5"/>
+
+        <!-- Сотрудник (ComboBox) -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Сотрудник:" Margin="5"/>
+        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="cboEmployee" 
+                  DisplayMemberPath="ФИО"
+                  SelectedValuePath="ID"
+                  Margin="5"/>
+
+        <!-- Учебный план (ComboBox) -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Учебный план:" Margin="5"/>
+        <ComboBox Grid.Row="4" Grid.Column="1" x:Name="cboPlan" 
+                  DisplayMemberPath="Название"
+                  SelectedValuePath="ID"
+                  Margin="5"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="5" Grid.Column="1" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="5,15,0,0">
+            <Button Content="Сохранить" Width="80" Margin="5,0" 
+                    Click="BtnSave_Click"/>
+            <Button Content="Отмена" Width="80" Margin="5,0" 
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
