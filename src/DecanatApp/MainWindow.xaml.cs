@@ -36,11 +36,17 @@ namespace DecanatApp
         private void MiEmployees_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Сотрудники";
+            EmployeesWindow employeesWindow = new EmployeesWindow();
+            employeesWindow.Owner = this;
+            employeesWindow.ShowDialog();
         }
 
         private void MiPositions_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Должности";
+            PositionsWindow positionsWindow = new PositionsWindow();
+            positionsWindow.Owner = this;
+            positionsWindow.ShowDialog();
         }
 
         private void MiSubjects_Click(object sender, RoutedEventArgs e)
@@ -51,6 +57,9 @@ namespace DecanatApp
         private void MiSpecialties_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Специальности";
+            SpecialtiesWindow specialtyWindow = new SpecialtiesWindow();
+            specialtyWindow.Owner = this;
+            specialtyWindow.ShowDialog();
         }
 
         private void MiStudyPlans_Click(object sender, RoutedEventArgs e)
@@ -92,6 +101,8 @@ namespace DecanatApp
         private void MiReports_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт документ: Отчеты";
+            ReportsWindow reportsWindow = new ReportsWindow();
+            reportsWindow.ShowDialog();
         }
 
         // ==================== СПРАВКА ====================
