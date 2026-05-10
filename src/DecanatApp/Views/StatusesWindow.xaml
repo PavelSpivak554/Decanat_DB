@@ -1,0 +1,35 @@
+﻿<Window x:Class="DecanatApp.Views.StatusesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статусы сессии" Height="450" Width="600"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Справочник статусов сессии" 
+                   FontSize="20" FontWeight="Bold" 
+                   Margin="0,0,0,15"/>
+
+        <!-- DataGrid для отображения списка статусов (только для чтения) -->
+        <DataGrid Grid.Row="1" x:Name="dgStatuses"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsEnabled="True"/>
+
+        <!-- Кнопка закрытия -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Закрыть" Width="100" Margin="5,0" 
+                    Click="BtnClose_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

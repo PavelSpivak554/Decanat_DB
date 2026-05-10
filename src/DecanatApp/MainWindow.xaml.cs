@@ -76,6 +76,9 @@ namespace DecanatApp
         private void MiSessionStatuses_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт справочник: Статусы сессии";
+            StatusesWindow statusesWindow = new StatusesWindow();
+            statusesWindow.Owner = this;
+            statusesWindow.ShowDialog();
         }
 
         private void MiScholarshipTypes_Click(object sender, RoutedEventArgs e)
@@ -98,11 +101,17 @@ namespace DecanatApp
         private void MiSessionResults_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт документ: Результаты сессии";
+            SessionResultsWindow sessionResultsWindow = new SessionResultsWindow();
+            sessionResultsWindow.Owner = this;
+            sessionResultsWindow.ShowDialog();
         }
 
         private void MiOrders_Click(object sender, RoutedEventArgs e)
         {
             statusLabel.Text = "Открыт документ: Приказы";
+            OrdersWindow ordersWindow = new OrdersWindow();
+            ordersWindow.Owner = this;
+            ordersWindow.ShowDialog();
         }
 
         private void MiScholarships_Click(object sender, RoutedEventArgs e)
