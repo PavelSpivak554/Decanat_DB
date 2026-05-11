@@ -10,13 +10,43 @@
 
     <Window.Resources>
         <ContextMenu x:Key="MainContextMenu">
-            <MenuItem Header="Выход" Click="MiExit_Click"/>
-            <MenuItem Header="О программе" Click="MiAbout_Click"/>
+            <!-- Справочники -->
+            <MenuItem Header="Справочники">
+                <MenuItem Header="Студенты" Click="MiStudents_Click"/>
+                <MenuItem Header="Сотрудники" Click="MiEmployees_Click"/>
+                <MenuItem Header="Должности" Click="MiPositions_Click"/>
+                <Separator/>
+                <MenuItem Header="Предметы" Click="MiSubjects_Click"/>
+                <MenuItem Header="Специальности" Click="MiSpecialties_Click"/>
+                <MenuItem Header="Учебные планы" Click="MiStudyPlans_Click"/>
+                <Separator/>
+                <MenuItem Header="Статусы сессии" Click="MiSessionStatuses_Click"/>
+                <MenuItem Header="Типы стипендий" Click="MiScholarshipTypes_Click"/>
+            </MenuItem>
+
+            <!-- Документы -->
+            <MenuItem Header="Документы">
+                <MenuItem Header="Ведомости" Click="MiStatements_Click"/>
+                <MenuItem Header="Результаты сессии" Click="MiSessionResults_Click"/>
+                <Separator/>
+                <MenuItem Header="Приказы" Click="MiOrders_Click"/>
+                <MenuItem Header="Стипендии" Click="MiScholarships_Click"/>
+                <Separator/>
+                <MenuItem Header="Отчеты" Click="MiReports_Click"/>
+            </MenuItem>
+
             <Separator/>
+            <!-- Справка -->
+            <MenuItem Header="О программе" Click="MiAbout_Click"/>
+
+            <Separator/>
+
+            <!-- Выход -->
+            <MenuItem Header="Выход" Click="MiExit_Click"/>
         </ContextMenu>
     </Window.Resources>
 
-    <Grid ContextMenu="{StaticResource MainContextMenu}">
+    <Grid ContextMenu="{StaticResource MainContextMenu}" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -56,12 +86,6 @@
 
             <MenuItem Header="_Справка">
                 <MenuItem Header="_О программе" Name="miAbout" Click="MiAbout_Click"/>
-            </MenuItem>
-            
-            <MenuItem Header="_Справка2">
-                <MenuItem Header="_О программе" Name="miAbout2" Click="MiAbout_Click"/>
-                <Separator/>
-                <MenuItem Header="_Диагностика БД" Name="miDiagnostic" Click="MiDiagnostic_Click"/>
             </MenuItem>
         </Menu>
 

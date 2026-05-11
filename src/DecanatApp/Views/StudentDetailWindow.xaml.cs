@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Data;
 using System.Windows;
-using DecanatApp.Repositories; // Изменен namespace
+using DecanatApp.Repositories;
+using Microsoft.Data.SqlClient; // Изменен namespace
 
 namespace DecanatApp.Views
 {
     public partial class StudentDetailWindow : Window
     {
-        private StudentRepository studentRepo; // Изменен тип с DatabaseService на StudentRepository
+        private StudentRepository studentRepo; // Изменен тип на StudentRepository
         private DataRow studentRow; // Данные для редактирования
         private bool isEditMode;
 
@@ -81,7 +82,7 @@ namespace DecanatApp.Views
                 else
                 {
                     // Добавление
-                    studentRepo.CreateNewStudent(  // Изменен вызов метода (было AddStudent, стало CreateNewStudent)
+                    studentRepo.CreateNewStudent(
                         txtLastName.Text,
                         txtFirstName.Text,
                         txtMiddleName.Text,
@@ -100,11 +101,18 @@ namespace DecanatApp.Views
                 this.DialogResult = true;
                 this.Close();
             }
+            catch (SqlException ex)
+            {
+                if (ex.Message.Contains("CK_Студент"))  
+                    MessageBox.Show("Неверный формат паспорта! Используйте формат: 1234 567890");
+                else if (ex.Message.Contains("FK_"))
+                    MessageBox.Show("Связанные данные не найдены (проверьте группу)");
+                else
+                    MessageBox.Show($"Ошибка базы данных: {ex.Message}");
+            }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}",
-                               "Ошибка", MessageBoxButton.OK,
-                               MessageBoxImage.Error);
+                MessageBox.Show("Непредвиденная ошибка.");
             }
         }
 

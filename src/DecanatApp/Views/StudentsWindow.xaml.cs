@@ -36,7 +36,7 @@ namespace DecanatApp.Views
         private void DgStudents_SelectionChanged(object sender,
                                                   System.Windows.Controls.SelectionChangedEventArgs e)
         {
-            // Можно добавить логику при выборе строки
+            
         }
 
         // Добавление нового студента
@@ -99,7 +99,7 @@ namespace DecanatApp.Views
                 try
                 {
                     int id = Convert.ToInt32(selectedRow["ID"]);
-                    studentRepo.DeleteStudent(id); // Изменен вызов метода (метод остался с тем же именем)
+                    studentRepo.DeleteStudent(id); // Изменен вызов метода 
                     LoadData(); // Обновляем список
                 }
                 catch (Exception ex)
