@@ -69,7 +69,7 @@ namespace DecanatApp.Views
 
             if (detailWindow.ShowDialog() == true)
             {
-                LoadData(); // Обновляем список
+                LoadData();
             }
         }
 

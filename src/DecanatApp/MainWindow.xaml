@@ -40,7 +40,8 @@
             <MenuItem Header="О программе" Click="MiAbout_Click"/>
 
             <Separator/>
-
+            <MenuItem Header="_Анализ" Name="AnalizeButton" Click="MiAnalize_Click"/>
+            
             <!-- Выход -->
             <MenuItem Header="Выход" Click="MiExit_Click"/>
         </ContextMenu>
@@ -83,7 +84,7 @@
                 <Separator/>
                 <MenuItem Header="_Отчеты" Name="miReports" Click="MiReports_Click"/>
             </MenuItem>
-
+            
             <MenuItem Header="_Справка">
                 <MenuItem Header="_О программе" Name="miAbout" Click="MiAbout_Click"/>
             </MenuItem>
@@ -114,6 +115,9 @@
                 <Separator/>
                 <Button Name="aboutButton" Click="MiAbout_Click" ToolTip="О программе">
                     <TextBlock Text="О программе" Margin="5,0"/>
+                </Button>
+                <Button Name="AnalizeButton" Click="MiAnalize_Click" ToolTip="Анализ">
+                    <TextBlock Text="Анализ" Margin="5,0"/>
                 </Button>
                 <Button Name="exitButton" Click="MiExit_Click" ToolTip="Выход">
                     <TextBlock Text="Выход" Margin="5,0"/>

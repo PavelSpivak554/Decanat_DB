@@ -141,6 +141,13 @@ namespace DecanatApp
             diagWindow.ShowDialog();
         }
 
+        private void MiAnalize_Click(object sender, RoutedEventArgs e)
+        {
+            AnalizeWindow diagWindow = new AnalizeWindow();
+            diagWindow.Owner = this;
+            diagWindow.ShowDialog();
+        }
+
         // ==================== ЗАКРЫТИЕ ОКНА ====================
         private void MainWindow_Closing(object sender, CancelEventArgs e)
         {

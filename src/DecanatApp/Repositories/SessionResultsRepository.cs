@@ -131,4 +131,35 @@ public class SessionResultsRepository : BaseRepository
     {
         return new string[] { "2", "3", "4", "5", "Зачет", "Незачет" };
     }
+
+    /// <summary>
+    /// Получает результаты сессии для указанного студента с полной информацией о ведомости, предмете, преподавателе и учебном плане.
+    /// </summary>
+    /// <param name="studentId">ID студента</param>
+    /// <returns>DataTable с результатами, отсортированный по дате ведомости</returns>
+    public DataTable GetSessionResultsByStudent(int studentId)
+    {
+        string query = @"SELECT 
+                        рс.ID,
+                        рс.Оценка,
+                        рс.ID_Статуса,
+                        рс.ID_Ведомости,
+                        рс.ID_Студента,
+                        ст.Название AS Статус,
+                        п.Название AS Предмет,
+                        в.Дата AS Дата_Ведомости,
+                        CONCAT(сотр.Фамилия, ' ', сотр.Имя, ' ', сотр.Отчество) AS Сотрудник,
+                        уп.Название AS Учебный_план
+                     FROM [Результат сессии] рс
+                     JOIN [Статус сессии] ст ON рс.ID_Статуса = ст.ID
+                     JOIN [Ведомость] в ON рс.ID_Ведомости = в.ID
+                     JOIN [Предмет] п ON в.ID_Предмета = п.ID
+                     JOIN [Сотрудник] сотр ON в.ID_Сотрудника = сотр.ID
+                     JOIN [Учебный план] уп ON в.ID_Плана = уп.ID
+                     WHERE рс.ID_Студента = @StudentId
+                     ORDER BY в.Дата DESC";
+
+        SqlParameter parameter = new SqlParameter("@StudentId", studentId);
+        return ExecuteDataTable(query, new[] { parameter });
+    }
 }
