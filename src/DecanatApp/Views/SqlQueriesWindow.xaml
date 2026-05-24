@@ -1,0 +1,126 @@
+﻿<Window x:Class="DecanatApp.Views.SqlQueriesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DecanatApp.Views"
+        mc:Ignorable="d"
+        Title="SQL Запросы" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <TabControl>
+            <!-- Вкладка 1: SELECT запросы -->
+            <TabItem Header="SELECT запросы">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Тип запроса" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="10">
+                            <RadioButton x:Name="SelectAllRadio" Content="1. Все студенты" GroupName="SelectType" 
+                                         IsChecked="True" Margin="0,5"/>
+                            <RadioButton x:Name="SelectByLastNameRadio" Content="2. Студенты по фамилии" 
+                                         GroupName="SelectType" Margin="0,5"/>
+                            <RadioButton x:Name="SelectJoinRadio" Content="3. Студенты со специальностями" 
+                                         GroupName="SelectType" Margin="0,5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10" 
+                                IsEnabled="{Binding ElementName=SelectByLastNameRadio, Path=IsChecked}">
+                        <TextBlock Text="Фамилия:" VerticalAlignment="Center" Width="70"/>
+                        <TextBox x:Name="LastNameTextBox" Width="200" Margin="5,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="ExecuteSelectButton" Content="Выполнить запрос" Grid.Row="2" 
+                            Width="150" Height="30" Margin="0,0,0,10" HorizontalAlignment="Left"
+                            Click="ExecuteSelectButton_Click"/>
+
+                    <DataGrid x:Name="SelectDataGrid" Grid.Row="3" AutoGenerateColumns="True" 
+                              CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 2: Агрегаты и группировка -->
+            <TabItem Header="Агрегаты и группировка">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Тип запроса" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="10">
+                            <RadioButton x:Name="AggregateRadio" Content="1. Статистические функции (COUNT, AVG, MAX, MIN)" 
+                                         GroupName="AggregateType" IsChecked="True" Margin="0,5"/>
+                            <RadioButton x:Name="GroupByRadio" Content="2. GROUP BY по группе" 
+                                         GroupName="AggregateType" Margin="0,5"/>
+                            <RadioButton x:Name="HavingRadio" Content="3. GROUP BY + HAVING (количество > 2)" 
+                                         GroupName="AggregateType" Margin="0,5"/>
+                            <RadioButton x:Name="OrderByRadio" Content="4. ORDER BY по фамилии (убывание)" 
+                                         GroupName="AggregateType" Margin="0,5"/>
+                            <RadioButton x:Name="AvgGradeRadio" Content="5. Студенты со средним баллом > заданного" 
+                                         GroupName="AggregateType" Margin="0,5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10" 
+                                IsEnabled="{Binding ElementName=AvgGradeRadio, Path=IsChecked}">
+                        <TextBlock Text="Средний балл >" VerticalAlignment="Center" Width="100"/>
+                        <TextBox x:Name="AvgGradeThresholdTextBox" Width="100" Margin="5,0"/>
+                    </StackPanel>
+
+                    <CheckBox x:Name="SortDescendingCheckBox" Content="Сортировка по убыванию" 
+                              Grid.Row="2" Margin="0,0,0,10" IsChecked="True"/>
+
+                    <Button x:Name="ExecuteAggregateButton" Content="Выполнить запрос" Grid.Row="3" 
+                            Width="150" Height="30" Margin="0,0,0,10" HorizontalAlignment="Left"
+                            Click="ExecuteAggregateButton_Click"/>
+
+                    <DataGrid x:Name="AggregateDataGrid" Grid.Row="5" AutoGenerateColumns="True" 
+                              CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 3: Подзапросы -->
+            <TabItem Header="Подзапросы">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Тип подзапроса" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="10">
+                            <RadioButton x:Name="NonCorrelatedSubqueryRadio" 
+                                         Content="1. Некоррелированный подзапрос (студенты с оценкой 5)" 
+                                         GroupName="SubqueryType" IsChecked="True" Margin="0,5"/>
+                            <RadioButton x:Name="CorrelatedSubqueryRadio" 
+                                         Content="2. Коррелированный подзапрос (средний балл каждого студента)" 
+                                         GroupName="SubqueryType" Margin="0,5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <Button x:Name="ExecuteSubqueryButton" Content="Выполнить запрос" Grid.Row="1" 
+                            Width="150" Height="30" Margin="0,0,0,10" HorizontalAlignment="Left"
+                            Click="ExecuteSubqueryButton_Click"/>
+
+                    <DataGrid x:Name="SubqueryDataGrid" Grid.Row="2" AutoGenerateColumns="True" 
+                              CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"/>
+                </Grid>
+            </TabItem>
+
+            
+        </TabControl>
+    </Grid>
+</Window>

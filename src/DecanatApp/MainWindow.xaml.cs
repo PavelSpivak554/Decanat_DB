@@ -148,6 +148,13 @@ namespace DecanatApp
             diagWindow.ShowDialog();
         }
 
+        private void MiSQLQuery_Click(object sender, RoutedEventArgs e)
+        {
+            SqlQueriesWindow sqlQueriesWindow = new SqlQueriesWindow();
+            sqlQueriesWindow.Owner = this;
+            sqlQueriesWindow.ShowDialog();
+        }
+
         // ==================== ЗАКРЫТИЕ ОКНА ====================
         private void MainWindow_Closing(object sender, CancelEventArgs e)
         {

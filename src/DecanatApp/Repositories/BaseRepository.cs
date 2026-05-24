@@ -43,7 +43,7 @@ public abstract class BaseRepository
     /// <param name="query">SQL-запрос или хранимая процедура для выполнения.</param>
     /// <param name="parameters">Массив параметров SQL-запроса. Может быть null или пустым.</param>
     /// <returns>Количество строк, затронутых выполненной командой.</returns>
-    protected int ExecuteNonQuery(string query, params SqlParameter[] parameters)
+    public int ExecuteNonQuery(string query, params SqlParameter[] parameters)
     {
         using var connection = CreateConnection();
         using var command = new SqlCommand(query, connection);

@@ -122,6 +122,9 @@
                 <Button Name="exitButton" Click="MiExit_Click" ToolTip="Выход">
                     <TextBlock Text="Выход" Margin="5,0"/>
                 </Button>
+                <Button Name="QueryButton" Click="MiSQLQuery_Click" ToolTip="Запросы">
+                    <TextBlock Text="Запросы" Margin="5,0"/>
+                </Button>
             </ToolBar>
         </ToolBarTray>
 
