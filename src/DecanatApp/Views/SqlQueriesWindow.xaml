@@ -54,7 +54,6 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
@@ -66,9 +65,9 @@
                                          GroupName="AggregateType" Margin="0,5"/>
                             <RadioButton x:Name="HavingRadio" Content="3. GROUP BY + HAVING (количество > 2)" 
                                          GroupName="AggregateType" Margin="0,5"/>
-                            <RadioButton x:Name="OrderByRadio" Content="4. ORDER BY по фамилии (убывание)" 
+                            <RadioButton x:Name="AvgGradeRadio" Content="4. Студенты со средним баллом > заданного" 
                                          GroupName="AggregateType" Margin="0,5"/>
-                            <RadioButton x:Name="AvgGradeRadio" Content="5. Студенты со средним баллом > заданного" 
+                            <RadioButton x:Name="OrderByRadio" Content="5. ORDER BY по фамилии" 
                                          GroupName="AggregateType" Margin="0,5"/>
                         </StackPanel>
                     </GroupBox>
@@ -76,17 +75,20 @@
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10" 
                                 IsEnabled="{Binding ElementName=AvgGradeRadio, Path=IsChecked}">
                         <TextBlock Text="Средний балл >" VerticalAlignment="Center" Width="100"/>
-                        <TextBox x:Name="AvgGradeThresholdTextBox" Width="100" Margin="5,0"/>
+                        <TextBox x:Name="AvgGradeThresholdTextBox" Width="100" Margin="5,0" Text="3"/>
                     </StackPanel>
 
-                    <CheckBox x:Name="SortDescendingCheckBox" Content="Сортировка по убыванию" 
-                              Grid.Row="2" Margin="0,0,0,10" IsChecked="True"/>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10" 
+                                IsEnabled="{Binding ElementName=OrderByRadio, Path=IsChecked}">
+                        <CheckBox x:Name="SortDescendingCheckBox" Content="Сортировка по убыванию" 
+                                  Margin="0,5"/>
+                    </StackPanel>
 
                     <Button x:Name="ExecuteAggregateButton" Content="Выполнить запрос" Grid.Row="3" 
                             Width="150" Height="30" Margin="0,0,0,10" HorizontalAlignment="Left"
                             Click="ExecuteAggregateButton_Click"/>
 
-                    <DataGrid x:Name="AggregateDataGrid" Grid.Row="5" AutoGenerateColumns="True" 
+                    <DataGrid x:Name="AggregateDataGrid" Grid.Row="4" AutoGenerateColumns="True" 
                               CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"/>
                 </Grid>
             </TabItem>
@@ -119,8 +121,6 @@
                               CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"/>
                 </Grid>
             </TabItem>
-
-            
         </TabControl>
     </Grid>
 </Window>

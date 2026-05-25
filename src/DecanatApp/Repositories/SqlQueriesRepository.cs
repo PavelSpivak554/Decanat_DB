@@ -8,6 +8,7 @@ namespace DecanatApp.Repositories
     {
         #region SELECT
 
+        // SELECT * FROM Студент
         public DataTable GetAllStudents()
         {
             string query = @"
@@ -24,6 +25,7 @@ namespace DecanatApp.Repositories
             return ExecuteDataTable(query);
         }
 
+        // SELECT ... WHERE Фамилия LIKE '...%'
         public DataTable GetStudentsByLastName(string lastName)
         {
             string query = @"
@@ -42,10 +44,11 @@ namespace DecanatApp.Repositories
             );
         }
 
+        // SELECT с JOIN (связь студентов со специальностями)
         public DataTable GetStudentsWithSpecialty()
         {
             string query = @"
-            SELECT
+            SELECT DISTINCT
                 СТ.Фамилия,
                 СТ.Имя,
                 СТ.Отчество,
@@ -53,10 +56,20 @@ namespace DecanatApp.Repositories
                 СП.Название AS Специальность,
                 СП.Код
             FROM [Студент] СТ
+
+            LEFT JOIN [Результат сессии] РС
+                ON СТ.ID = РС.ID_Студента
+
+            LEFT JOIN [Ведомость] В
+                ON РС.ID_Ведомости = В.ID
+
             LEFT JOIN [Учебный план] УП
-            ON СТ.Группа=УП.Название
+                ON В.ID_Плана = УП.ID
+
             LEFT JOIN [Специальность] СП
-            ON УП.ID_Специальности=СП.ID";
+                ON УП.ID_Специальности = СП.ID
+
+            ORDER BY СТ.Фамилия";
 
             return ExecuteDataTable(query);
         }
@@ -65,58 +78,62 @@ namespace DecanatApp.Repositories
 
         #region AGGREGATE
 
+        // Агрегатные функции: COUNT, AVG, MAX, MIN
         public DataTable GetStatistics()
         {
             string query = @"
             SELECT
-                COUNT(*) Всего,
-                AVG(CAST(Оценка AS decimal)) Средний_балл,
-                MAX(CAST(Оценка AS decimal)) Максимум,
-                MIN(CAST(Оценка AS decimal)) Минимум
+                COUNT(*) AS Всего,
+                AVG(CAST(Оценка AS decimal)) AS Средний_балл,
+                MAX(CAST(Оценка AS decimal)) AS Максимум,
+                MIN(CAST(Оценка AS decimal)) AS Минимум
             FROM [Результат сессии]
             WHERE ISNUMERIC(Оценка)=1";
 
             return ExecuteDataTable(query);
         }
 
+        // GROUP BY без условия
         public DataTable GetGroupsCount()
         {
             string query = @"
             SELECT
                 Группа,
-                COUNT(*) Количество
+                COUNT(*) AS Количество
             FROM [Студент]
             GROUP BY Группа";
 
             return ExecuteDataTable(query);
         }
 
+        // GROUP BY с HAVING
         public DataTable GetGroupsHaving()
         {
             string query = @"
             SELECT
                 Группа,
-                COUNT(*) Количество
+                COUNT(*) AS Количество
             FROM [Студент]
             GROUP BY Группа
-            HAVING COUNT(*)>2";
+            HAVING COUNT(*) > 2";
 
             return ExecuteDataTable(query);
         }
 
+        // Группировка с HAVING и параметром
         public DataTable GetStudentsAverage(decimal avg)
         {
             string query = @"
             SELECT
                 СТ.ID,
                 СТ.Фамилия,
-                AVG(CAST(Р.Оценка AS decimal)) Средний_балл
+                AVG(CAST(Р.Оценка AS decimal)) AS Средний_балл
             FROM [Студент] СТ
             JOIN [Результат сессии] Р
-            ON СТ.ID=Р.ID_Студента
+            ON СТ.ID = Р.ID_Студента
             WHERE ISNUMERIC(Р.Оценка)=1
-            GROUP BY СТ.ID,СТ.Фамилия
-            HAVING AVG(CAST(Р.Оценка AS decimal))>@Avg";
+            GROUP BY СТ.ID, СТ.Фамилия
+            HAVING AVG(CAST(Р.Оценка AS decimal)) > @Avg";
 
             return ExecuteDataTable(
                 query,
@@ -128,6 +145,7 @@ namespace DecanatApp.Repositories
 
         #region SUBQUERY
 
+        // Некоррелированный подзапрос
         public DataTable GetExcellentStudents()
         {
             string query = @"
@@ -135,37 +153,39 @@ namespace DecanatApp.Repositories
             FROM [Студент]
             WHERE ID IN
             (
-                SELECT ID_Студента
+                SELECT DISTINCT ID_Студента
                 FROM [Результат сессии]
-                WHERE Оценка='5'
+                WHERE Оценка = '5'
             )";
 
             return ExecuteDataTable(query);
         }
 
+        // Коррелированный подзапрос
         public DataTable GetStudentsWithAverage()
         {
             string query = @"
             SELECT
                 СТ.Фамилия,
+                СТ.Имя,
+                СТ.Отчество,
                 СТ.Группа,
-
                 ISNULL
                 (
-                (
-                    SELECT AVG(CAST(Оценка AS decimal))
-                    FROM [Результат сессии]
-                    WHERE ID_Студента=СТ.ID
-                    AND ISNUMERIC(Оценка)=1
-                ),
-                0
-                ) Средний_балл
-
-            FROM [Студент] СТ";
+                    (
+                        SELECT AVG(CAST(Оценка AS decimal))
+                        FROM [Результат сессии]
+                        WHERE ID_Студента = СТ.ID
+                        AND ISNUMERIC(Оценка) = 1
+                    ),
+                    0
+                ) AS Средний_балл
+            FROM [Студент] СТ
+            ORDER BY СТ.Фамилия";
 
             return ExecuteDataTable(query);
         }
 
         #endregion
     }
-}
+}   
