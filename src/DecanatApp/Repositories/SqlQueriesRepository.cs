@@ -8,6 +8,44 @@ namespace DecanatApp.Repositories
     {
         #region SELECT
 
+        // Полная запись SELECT со всеми предложениями
+        public DataTable GetFullSelectQuery(decimal minAvg, string groupFilter)
+        {
+            string query = @"
+            SELECT
+                СТ.Фамилия,
+                СТ.Имя,
+                СТ.Отчество,
+                СТ.Группа,
+                COUNT(Р.Оценка) AS Количество_оценок,
+                AVG(CAST(Р.Оценка AS decimal)) AS Средний_балл,
+                MAX(CAST(Р.Оценка AS decimal)) AS Максимальная_оценка,
+                MIN(CAST(Р.Оценка AS decimal)) AS Минимальная_оценка
+            FROM 
+                [Студент] СТ
+            INNER JOIN 
+                [Результат сессии] Р ON СТ.ID = Р.ID_Студента
+            WHERE 
+                ISNUMERIC(Р.Оценка) = 1
+                AND (@GroupFilter = '' OR СТ.Группа LIKE @GroupFilter + '%')
+            GROUP BY 
+                СТ.Фамилия,
+                СТ.Имя,
+                СТ.Отчество,
+                СТ.Группа
+            HAVING 
+                AVG(CAST(Р.Оценка AS decimal)) >= @MinAvg
+            ORDER BY 
+                Средний_балл DESC, 
+                СТ.Фамилия ASC";
+
+            return ExecuteDataTable(
+                query,
+                new SqlParameter("@MinAvg", minAvg),
+                new SqlParameter("@GroupFilter", groupFilter ?? "")
+            );
+        }
+
         // SELECT * FROM Студент
         public DataTable GetAllStudents()
         {
