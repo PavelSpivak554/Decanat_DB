@@ -1,40 +1,174 @@
-﻿<!-- Views/StudentsWindow.xaml -->
-<Window x:Class="DecanatApp.Views.StudentsWindow"
+﻿<Window x:Class="DecanatApp.Views.DecanatMainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Студенты" Height="500" Width="800"
-        WindowStartupLocation="CenterOwner">
+        Title="Деканат: студенты" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="700" MinHeight="450">
 
-    <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
 
-        <!-- Заголовок -->
-        <TextBlock Grid.Row="0" Text="Список студентов" 
-                   FontSize="20" FontWeight="Bold" 
-                   Margin="0,0,0,15"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="200"/>
+            <ColumnDefinition Width="3"/>
+            <ColumnDefinition Width="*" MinWidth="300"/>
+        </Grid.ColumnDefinitions>
 
-        <!-- DataGrid для отображения списка -->
-        <DataGrid Grid.Row="1" x:Name="dgStudents"
-                  AutoGenerateColumns="True"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  SelectionChanged="DgStudents_SelectionChanged"/>
+        <!-- Левая панель: список студентов -->
+        <Grid Grid.Column="0" Margin="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <!-- Кнопки управления -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" 
-                    HorizontalAlignment="Right" Margin="0,10,0,0">
-            <Button Content="Добавить" Width="80" Margin="5,0" 
-                    Click="BtnAdd_Click"/>
-            <Button Content="Изменить" Width="80" Margin="5,0" 
-                    Click="BtnEdit_Click"/>
-            <Button Content="Удалить" Width="80" Margin="5,0" 
-                    Click="BtnDelete_Click"/>
-            <Button Content="Обновить" Width="80" Margin="5,0" 
-                    Click="BtnRefresh_Click"/>
-        </StackPanel>
+            <!-- Поиск -->
+            <Grid Grid.Row="0" Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox Grid.Column="1" 
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Height="25" Padding="3"/>
+            </Grid>
+
+            <!-- Таблица студентов -->
+            <DataGrid Grid.Row="1" 
+                      ItemsSource="{Binding Students}"
+                      SelectedItem="{Binding SelectedStudent}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      Margin="0,3,0,3">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" MinWidth="80"/>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" MinWidth="80"/>
+                    <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" MinWidth="80"/>
+                    <DataGridTextColumn Header="Группа" Binding="{Binding Group}" MinWidth="60"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Кнопки управления -->
+            <Grid Grid.Row="2" Margin="0,3,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="Добавить" 
+                        Command="{Binding AddCommand}"
+                        Height="25" Margin="0,0,3,0"/>
+                <Button Grid.Column="1" Content="Изменить" 
+                        Command="{Binding EditCommand}"
+                        Height="25" Margin="3,0,3,0"/>
+                <Button Grid.Column="2" Content="Удалить" 
+                        Command="{Binding DeleteCommand}"
+                        Height="25" Margin="3,0,3,0"/>
+                <Button Grid.Column="3" Content="Обновить" 
+                        Command="{Binding RefreshCommand}"
+                        Height="25" Margin="3,0,0,0"/>
+            </Grid>
+        </Grid>
+
+        <!-- Разделитель -->
+        <GridSplitter Grid.Column="1" Width="3" HorizontalAlignment="Stretch"
+                      ResizeBehavior="BasedOnAlignment"/>
+
+        <!-- Правая панель: детали студента -->
+        <Grid Grid.Column="2" Margin="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <Grid Margin="0,0,0,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ID (скрытое) -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="ID:" Margin="5" Visibility="Collapsed"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" 
+                             Text="{Binding EditableStudent.Id}" 
+                             IsReadOnly="True" Margin="5" Visibility="Collapsed"/>
+
+                    <!-- Фамилия -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Фамилия:" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" 
+                             Text="{Binding EditableStudent.LastName, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Имя -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Имя:" Margin="5"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" 
+                             Text="{Binding EditableStudent.FirstName, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Отчество -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Отчество:" Margin="5"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" 
+                             Text="{Binding EditableStudent.MiddleName, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Адрес проживания -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Адрес прож.:" Margin="5"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" 
+                             Text="{Binding EditableStudent.Address, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Адрес прописки -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Адрес проп.:" Margin="5"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" 
+                             Text="{Binding EditableStudent.Registration, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Паспорт -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Паспорт:" Margin="5"/>
+                    <TextBox Grid.Row="6" Grid.Column="1" 
+                             Text="{Binding EditableStudent.Passport, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Зачетка -->
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Зачетка:" Margin="5"/>
+                    <TextBox Grid.Row="7" Grid.Column="1" 
+                             Text="{Binding EditableStudent.RecordBook, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+
+                    <!-- Группа -->
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Группа:" Margin="5"/>
+                    <TextBox Grid.Row="8" Grid.Column="1" 
+                             Text="{Binding EditableStudent.Group, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}" Margin="5"/>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Кнопка Apply -->
+            <Button Grid.Row="1" 
+                    Content="Сохранить"
+                    Width="75" Height="25"
+                    HorizontalAlignment="Right"
+                    Visibility="{Binding IsApplyVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    Command="{Binding ApplyCommand}"/>
+        </Grid>
     </Grid>
 </Window>

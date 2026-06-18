@@ -6,12 +6,12 @@ using System.Text;
 
 namespace DecanatApp.Services
 {
-    internal class StudentService
+    public class StudentService
     {
         private Decanat_DBContext _context;
-        public StudentService()
+        public StudentService(Decanat_DBContext context)
         {
-            _context = new Decanat_DBContext();
+            _context = context;
         }
 
         /// <summary>
@@ -42,8 +42,17 @@ namespace DecanatApp.Services
         /// <param name="student">Студент с обновленными данными (должен содержать корректный Id).</param>
         public void UpdateStudent(Студент student)
         {
-            _context.Студентs.Update(student);
-            _context.SaveChanges();
+            var existing = _context.Студентs.Find(student.Id);
+            if (existing != null)
+            {
+                // Обновляем свойства
+                _context.Entry(existing).CurrentValues.SetValues(student);
+                _context.SaveChanges();
+            }
+            else
+            {
+                throw new ArgumentException("Студент не найден");
+            }
         }
 
         /// <summary>

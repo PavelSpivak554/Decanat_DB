@@ -2,32 +2,124 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace DecanatApp.Models;
 
+/// <summary>
+/// Представляет сущность студента в системе деканата.
+/// </summary>
 public partial class Студент
 {
+    /// <summary>
+    /// Уникальный идентификатор студента.
+    /// </summary>
     public int Id { get; set; }
 
+    /// <summary>
+    /// Фамилия студента.
+    /// </summary>
     public string Фамилия { get; set; }
 
+    /// <summary>
+    /// Имя студента.
+    /// </summary>
     public string Имя { get; set; }
 
+    /// <summary>
+    /// Отчество студента.
+    /// </summary>
     public string Отчество { get; set; }
 
+    /// <summary>
+    /// Адрес проживания студента.
+    /// </summary>
     public string АдресПроживания { get; set; }
 
+    /// <summary>
+    /// Адрес прописки (регистрации) студента.
+    /// </summary>
     public string АдресПрописки { get; set; }
 
+    /// <summary>
+    /// Паспортные данные студента (серия и номер).
+    /// </summary>
     public string Паспорт { get; set; }
 
+    /// <summary>
+    /// Номер зачетной книжки студента.
+    /// </summary>
     public string Зачетка { get; set; }
 
+    /// <summary>
+    /// Название группы, в которой обучается студент.
+    /// </summary>
     public string Группа { get; set; }
 
+    /// <summary>
+    /// Коллекция приказов, связанных со студентом.
+    /// </summary>
     public virtual ICollection<Приказ> Приказs { get; set; } = new List<Приказ>();
 
+    /// <summary>
+    /// Коллекция результатов сессий студента.
+    /// </summary>
     public virtual ICollection<РезультатСессии> РезультатСессииs { get; set; } = new List<РезультатСессии>();
 
+    /// <summary>
+    /// Коллекция стипендий, назначенных студенту.
+    /// </summary>
     public virtual ICollection<Стипендия> Стипендияs { get; set; } = new List<Стипендия>();
+
+    /// <summary>
+    /// Событие, возникающее при изменении свойства.
+    /// </summary>
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    /// <summary>
+    /// Коструктор по умолчанию
+    /// </summary>
+    public Студент()
+    {
+        Id = 0;
+        Фамилия = string.Empty;
+        Имя = string.Empty;
+        Отчество = string.Empty;
+        АдресПроживания = string.Empty;
+        АдресПрописки = string.Empty;
+        Паспорт = string.Empty;
+        Зачетка = string.Empty;
+        Группа = string.Empty;
+        Приказs = new List<Приказ>();
+        РезультатСессииs = new List<РезультатСессии>();
+        Стипендияs = new List<Стипендия>();
+    }
+    /// <summary>
+    /// Метод для вызова события PropertyChanged.
+    /// </summary>
+    /// <param name="propertyName">Имя изменившегося свойства.</param>
+    protected virtual void OnPropertyChanged(string propertyName)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    /// <summary>
+    /// Возвращает строковое представление студента (Фамилия И.О.).
+    /// </summary>
+    /// <returns>Форматированная строка с ФИО студента.</returns>
+    public override string ToString()
+    {
+        string firstName = string.IsNullOrEmpty(Имя) ? "" : Имя.Substring(0, 1) + ".";
+        string middleName = string.IsNullOrEmpty(Отчество) ? "" : Отчество.Substring(0, 1) + ".";
+        return $"{Фамилия} {firstName}{middleName}".Trim();
+    }
+
+    /// <summary>
+    /// Возвращает полное ФИО студента.
+    /// </summary>
+    /// <returns>Полная фамилия, имя и отчество.</returns>
+    public string GetFullName()
+    {
+        return $"{Фамилия} {Имя} {Отчество}".Trim();
+    }
 }
